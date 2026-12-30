@@ -242,7 +242,10 @@ final _demoKey = Uint8List.fromList(List.generate(32, (i) => 0xD0 ^ i));
 /// Demo mode (D11): a separate database with made-up data and no backups.
 /// It starts fresh every time and marks what it prints, so it cannot stand in
 /// for a real pharmacy.
-Future<AppServices> openDemoServices(Directory dir) async {
+Future<AppServices> openDemoServices(
+  Directory dir, {
+  bool english = false,
+}) async {
   await dir.create(recursive: true);
   final file = File(p.join(dir.path, 'demo.db'));
   for (final suffix in ['', '-wal', '-shm']) {
@@ -265,6 +268,7 @@ Future<AppServices> openDemoServices(Directory dir) async {
     settings: s.settings,
     today: s.today,
     userId: s.userId,
+    english: english,
   );
   return s;
 }

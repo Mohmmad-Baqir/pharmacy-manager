@@ -8,6 +8,8 @@ window.PM = window.PM || {};
   };
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
   PM.prefs = { ...defaults, ...saved };
+  // A link can choose the language for a first visit: ?lang=en
+  if (!saved.lang && new URLSearchParams(location.search).get('lang') === 'en') Object.assign(PM.prefs, { lang: 'en', digits: 'western' });
   PM.savePrefs = () => localStorage.setItem(STORE, JSON.stringify(PM.prefs));
   PM.state = { cart: [], payment: 'cash', customer: null, discount: 0, search: '', cat: 'all', ui: {} };
 

@@ -12,6 +12,7 @@ repo_name = "Mohmmad-ow/pharmacy-manager"
 
 nav = [
   { "Overview" = "index.md" },
+  { "Showcase" = "showcase.md" },
   { "دليل المستخدم" = [
     "guide/index.md",
     { "البدء" = "guide/start.md" },

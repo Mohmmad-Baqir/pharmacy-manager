@@ -95,6 +95,7 @@ class _AppGateState extends State<AppGate> {
   Future<void> _openDemo() async {
     final s = await openDemoServices(
       Directory('${widget.vault.dir.path}${Platform.pathSeparator}demo'),
+      english: _prefs.locale.languageCode == 'en',
     );
     if (mounted) setState(() => _services = s);
   }

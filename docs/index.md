@@ -28,6 +28,7 @@ The offline edition is designed from day one so the other two can be added witho
 
 | Section | Read it for |
 | --- | --- |
+| [Showcase](showcase.md) | Pictures of the app and the harder problems it solves |
 | [دليل المستخدم](guide/index.md) | The user guide for pharmacy staff, in Arabic |
 | [Product](product/decisions.md) | What has been decided and which features ship in which version |
 | [Architecture](architecture/overview.md) | Layers, the data model and the rules every table follows |
