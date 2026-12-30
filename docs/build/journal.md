@@ -17,6 +17,16 @@ A running log of what was built, what was decided along the way and what was lea
 
 ---
 
+## 2026-12-30 · A showcase for visitors
+
+Branch `feature/showcase`.
+
+- **README rewritten.** It still said that no app code existed.
+- **Showcase page** (`docs/showcase.md`) with pictures of the real app in Arabic and English, light and dark, and the harder problems explained.
+- **The design prototype is published** with the docs, under `/prototype/`.
+- **The demo is in English when the app is.** Units, categories and suppliers were in Arabic only, so an English screen showed "1 box + 29 حبة".
+- **Pictures:** `flutter test tool/showcase_pictures.dart`, then `python tool/make_film.py` for the moving one. Both picture tools share `tool/picture_support.dart`.
+
 ## 2026-12-26 · Arabic user guide
 
 Branch `feature/arabic-user-guide`. The guide part of #36.

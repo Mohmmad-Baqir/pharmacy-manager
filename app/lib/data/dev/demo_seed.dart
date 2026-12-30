@@ -35,34 +35,39 @@ class DemoSeedResult {
 
 /// Adds the demo catalogue, suppliers and invoices. Does nothing if the
 /// database already has medicines or suppliers, so it is safe to run on every
-/// start.
+/// start. With [english], the names a pharmacist types (units, categories,
+/// suppliers and the pharmacy) are in English.
 Future<DemoSeedResult> seedDemoData({
   required CatalogueRepository catalogue,
   required PurchaseRepository purchases,
   required SettingsRepository settings,
   required DateTime today,
   required String userId,
+  bool english = false,
 }) async {
+  String text(String ar) => english ? _english[ar] ?? ar : ar;
+
   final existing = await catalogue.watchMedicines(today: today).first;
   if (existing.isNotEmpty || (await catalogue.suppliers()).isNotEmpty) {
     return const DemoSeedResult(medicines: 0, suppliers: 0, invoices: 0);
   }
 
   if (await settings.read('pharmacy_name') == null) {
-    await settings.write('pharmacy_name', 'صيدلية الشفاء (تجريبية)');
+    await settings.write('pharmacy_name', text('صيدلية الشفاء (تجريبية)'));
   }
 
   // Medicines, with their unit IDs keyed by kind.
   final ids = <String, String>{};
   final units = <String, Map<UnitKind, StoredUnit>>{};
   for (final m in _medicines) {
-    final id = await catalogue.saveMedicine(m.draft, userId: userId);
+    final id = await catalogue.saveMedicine(m.draft(text), userId: userId);
     ids[m.key] = id;
     units[m.key] = {for (final u in await catalogue.units(id)) u.draft.kind: u};
   }
 
   final suppliers = <SupplierRef>[
-    for (final s in _suppliers) await catalogue.addSupplier(s.$1, phone: s.$2),
+    for (final s in _suppliers)
+      await catalogue.addSupplier(text(s.$1), phone: s.$2),
   ];
 
   var invoices = 0;
@@ -149,14 +154,14 @@ class _Med {
   final bool chronic;
   final bool cold;
 
-  MedicineDraft get draft => MedicineDraft(
+  MedicineDraft draft(String Function(String ar) text) => MedicineDraft(
     tradeNameAr: ar,
     tradeNameEn: en,
     scientificName: sci,
     strength: strength,
     form: form,
-    baseUnit: base,
-    category: category,
+    baseUnit: text(base),
+    category: text(category),
     priceIqd: Iqd(price),
     minStockBase: min,
     prescriptionOnly: rx,
@@ -510,6 +515,30 @@ const _medicines = <_Med>[
 ];
 
 /// (name, phone). Phone numbers are placeholders.
+const _english = <String, String>{
+  'صيدلية الشفاء (تجريبية)': 'Al-Shifa Pharmacy (demo)',
+  'مذخر الرافدين للأدوية': 'Al-Rafidain Medicines',
+  'مذخر دجلة': 'Dijla Medicines',
+  'شركة النهرين للتجهيزات الطبية': 'Al-Nahrain Medical Supplies',
+  // Short forms, because the app shows them after any number.
+  'حبة': 'tab',
+  'كبسولة': 'cap',
+  'أنبوب': 'tube',
+  'قنينة': 'bottle',
+  'بخاخ': 'inhaler',
+  'قلم': 'pen',
+  'مسكنات': 'Pain relief',
+  'مضادات حيوية': 'Antibiotics',
+  'المعدة': 'Stomach',
+  'القلب والضغط': 'Heart and blood pressure',
+  'السكري': 'Diabetes',
+  'الجهاز التنفسي': 'Breathing',
+  'الحساسية': 'Allergy',
+  'البرد والزكام': 'Colds',
+  'الجلدية': 'Skin',
+  'فيتامينات': 'Vitamins',
+};
+
 const _suppliers = <(String, String)>[
   ('مذخر الرافدين للأدوية', '07700000001'),
   ('مذخر دجلة', '07800000002'),

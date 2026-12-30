@@ -12,12 +12,13 @@ void main() {
   setUp(() => s = testServices());
   tearDown(() => s.database.close());
 
-  Future<DemoSeedResult> seed() => seedDemoData(
+  Future<DemoSeedResult> seed({bool english = false}) => seedDemoData(
     catalogue: s.catalogue,
     purchases: s.purchases,
     settings: s.settings,
     today: s.today,
     userId: s.userId,
+    english: english,
   );
 
   Future<Set<String>> names(StockFilter f) async => {
@@ -55,6 +56,21 @@ void main() {
 
     expect(await s.reports.reorder(), isNotEmpty);
     expect(await s.pharmacyName(), isNotNull);
+  });
+
+  test('is fully in English when asked', () async {
+    await seed(english: true);
+    final arabic = RegExp(r'[\u0600-\u06FF]');
+    final all = await s.catalogue.watchMedicines(today: s.today).first;
+    for (final m in all) {
+      expect(m.baseUnit, isNot(matches(arabic)), reason: m.tradeNameEn);
+      final d = await s.catalogue.medicine(m.id);
+      expect(d!.category, isNot(matches(arabic)));
+    }
+    for (final x in await s.catalogue.suppliers()) {
+      expect(x.name, isNot(matches(arabic)));
+    }
+    expect(await s.pharmacyName(), isNot(matches(arabic)));
   });
 
   test('does nothing when the database already has data', () async {
