@@ -12,7 +12,7 @@ A point-of-sale and stock app for independent pharmacies in Iraq. It runs on And
   <img src="docs/images/showcase/reorder-phone-dark.png" width="260" alt="The reorder list in dark mode">
 </p>
 
-**[Showcase](https://mohmmad-ow.github.io/pharmacy-manager/showcase/)** · **[Try the design prototype](https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en)** · **[Documentation](https://mohmmad-ow.github.io/pharmacy-manager/)**
+**[Showcase](https://mohmmad-ow.github.io/pharmacy-manager/showcase/)** · **[Try the design prototype](https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en)** · **[Documentation](https://mohmmad-ow.github.io/pharmacy-manager/)** · **[Author's portfolio](https://mohmmad-ow.github.io/portfolio/)**
 
 ## What it does
 
@@ -65,6 +65,10 @@ flutter test
 ## Status
 
 All planned screens for version 1.0 are built. It is not released yet and no pharmacy uses it. Still to do: Bluetooth printing on Android, trials on real printers and tablets, a real medicine list, and a pilot in a pharmacy.
+
+## Author
+
+Built by Mohammed Baqir. See more of my work on my [portfolio](https://mohmmad-ow.github.io/portfolio/) and [GitHub](https://github.com/Mohmmad-ow).
 
 ## License
 
