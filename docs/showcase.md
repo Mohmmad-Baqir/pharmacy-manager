@@ -2,7 +2,7 @@
 
 Pharmacy Manager is a point-of-sale and stock app for independent pharmacies in Iraq. One Flutter codebase runs on Android and Windows, in Arabic and English, without an internet connection.
 
-[Try the design prototype](https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en){ .md-button .md-button--primary } [See the code](https://github.com/Mohmmad-ow/pharmacy-manager){ .md-button }
+[Try the design prototype](https://mohmmad-baqir.github.io/pharmacy-manager/prototype/?lang=en){ .md-button .md-button--primary } [See the code](https://github.com/Mohmmad-Baqir/pharmacy-manager){ .md-button }
 
 ![The sales counter on a PC](images/showcase/sell-pc.png)
 

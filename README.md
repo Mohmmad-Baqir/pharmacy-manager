@@ -1,6 +1,6 @@
 # Pharmacy Manager
 
-[![App](https://github.com/Mohmmad-ow/pharmacy-manager/actions/workflows/app.yml/badge.svg)](https://github.com/Mohmmad-ow/pharmacy-manager/actions/workflows/app.yml)
+[![App](https://github.com/Mohmmad-Baqir/pharmacy-manager/actions/workflows/app.yml/badge.svg)](https://github.com/Mohmmad-Baqir/pharmacy-manager/actions/workflows/app.yml)
 
 A point-of-sale and stock app for independent pharmacies in Iraq. It runs on Android and Windows from one Flutter codebase, in Arabic and English, and works fully offline.
 
@@ -12,7 +12,7 @@ A point-of-sale and stock app for independent pharmacies in Iraq. It runs on And
   <img src="docs/images/showcase/reorder-phone-dark.png" width="260" alt="The reorder list in dark mode">
 </p>
 
-**[Showcase](https://mohmmad-ow.github.io/pharmacy-manager/showcase/)** · **[Try the design prototype](https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en)** · **[Documentation](https://mohmmad-ow.github.io/pharmacy-manager/)**
+**[Showcase](https://mohmmad-baqir.github.io/pharmacy-manager/showcase/)** · **[Try the design prototype](https://mohmmad-baqir.github.io/pharmacy-manager/prototype/?lang=en)** · **[Documentation](https://mohmmad-baqir.github.io/pharmacy-manager/)**
 
 ## What it does
 

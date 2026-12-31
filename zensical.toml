@@ -1,13 +1,13 @@
 [project]
-site_url = "https://mohmmad-ow.github.io/pharmacy-manager/"
+site_url = "https://mohmmad-baqir.github.io/pharmacy-manager/"
 site_name = "Pharmacy Manager"
 site_description = "Offline-first pharmacy point of sale and stock app for Iraqi pharmacies"
 site_author = "Mohammed Baqir"
 
 copyright = "Copyright &copy; 2026 Mohammed Baqir"
 
-repo_url = "https://github.com/Mohmmad-ow/pharmacy-manager"
-repo_name = "Mohmmad-ow/pharmacy-manager"
+repo_url = "https://github.com/Mohmmad-Baqir/pharmacy-manager"
+repo_name = "Mohmmad-Baqir/pharmacy-manager"
 # edit_uri = "edit/main/docs/"
 
 nav = [
