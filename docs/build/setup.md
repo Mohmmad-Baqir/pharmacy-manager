@@ -17,7 +17,7 @@ Pin exact versions in `app/pubspec.yaml`, `tools/licensing/go.mod` and a `requir
 ## First run
 
 ```bash
-git clone https://github.com/Mohmmad-ow/pharmacy-manager.git
+git clone https://github.com/Mohmmad-Baqir/pharmacy-manager.git
 cd pharmacy-manager
 
 # docs
